@@ -3,6 +3,7 @@ import express from "express";
 import tratarErro from "./middlewares/erro.middleware.js";
 import { criarErro } from "./utils/criarErro.js";
 import usuarioService from "./services/usuario.service.js";
+import authService from "./services/aut.service.js";
 
 const app = express();
 
@@ -25,9 +26,26 @@ app.post("/usuarios", async (req, res, next) => {
 
         res.status(201).json(usuario);
     } catch (error) {
+        console.error(error);
         next(error);
     }
 });
+
+//rota de login
+app.post ("/login", async (req, res, next) => {
+    try {
+        const dados = req.body;
+        
+        const resultado = await authService.login(dados.email, dados.senha);
+
+        return res.status(200).json(resultado);
+    } catch (error) {
+        return next(error);
+    }
+});
+
+
+
 
 app.use(tratarErro);
 
