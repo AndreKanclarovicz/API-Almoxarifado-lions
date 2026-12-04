@@ -18,7 +18,7 @@ const usuarioSchema = new mongoose.Schema(
         senhaHash: {
             type: String,
             required: [true, 'Senha é obrigatória'],
-            select: false,
+            //select: false,
         }
         },
     {

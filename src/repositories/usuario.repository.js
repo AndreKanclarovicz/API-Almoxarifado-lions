@@ -12,7 +12,7 @@ async function buscaPorId(id) {
 async function buscaPorEmail(email) {
     const query = await Usuario.findOne({ email: email.trim().toLowerCase() });
 
-    return query.isSelected("+senhaHash");
+    return query;
 }
 
 const UsuarioRepository = {
