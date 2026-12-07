@@ -4,6 +4,7 @@ import tratarErro from "./middlewares/erro.middleware.js";
 import { criarErro } from "./utils/criarErro.js";
 import usuarioService from "./services/usuario.service.js";
 import authService from "./services/aut.service.js";
+import autenticar from "./middlewares/autenticacao.middleware.js";
 
 const app = express();
 
@@ -13,7 +14,7 @@ app.get("/", (req, res) => {
     res.status(200).send("API is running...");
 });
 
-app.get("/teste-erro", (req, res) => {
+app.get("/teste-erro", autenticar, (req, res) => {
     throw criarErro("Erro de teste", 400);
 });
 
