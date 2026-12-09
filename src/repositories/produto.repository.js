@@ -1,3 +1,4 @@
+
 import Produto from "../models/produto.model.js";
 
 async function cadastrar(produto) {
@@ -12,9 +13,14 @@ async function consultarPorId(id) {
     return await Produto.findById(id);
 }
 
-const ProdutoRepository = {
+async function atualizarPorId(id, dados) {
+    return await Produto.findByIdAndUpdate(id, dados, { new: true, runvalidators: true });
+}
+
+const produtoRepository = {
     cadastrar,
     consultar,
-    consultarPorId
+    consultarPorId,
+    atualizarPorId
 };
-export default ProdutoRepository;
+export default produtoRepository;
