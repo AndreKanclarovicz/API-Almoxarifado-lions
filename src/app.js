@@ -92,7 +92,7 @@ app.get("/movimentacao/produto/:id", autenticar, async (req, res, next) => {
         const movimentacoes = await movimentacaoService.buscarMovimentacaoPorProduto(id);
 
         return res.status(200).json(movimentacoes);
-    } catch {
+    } catch (error) {
         console.error(error);
         return next(error);
     }
