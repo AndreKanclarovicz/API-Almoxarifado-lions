@@ -22,7 +22,8 @@ async function listarPorProduto(_produtoId) {
 const movimentacaoRepository = {
     cadastrar,
     listar,
-    listarPorId
+    listarPorId,
+    listarPorProduto
 };
 
 
