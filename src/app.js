@@ -85,7 +85,7 @@ app.post("/movimentacao", autenticar, async (req, res, next) => {
     }
 });
 
-app.post("/movimentacao/produto/:id", autenticar, async (req, res, next) => {
+app.get("/movimentacao/produto/:id", autenticar, async (req, res, next) => {
     try {
         const id = req.params.id;
 
